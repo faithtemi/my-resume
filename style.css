@@ -1,0 +1,279 @@
+/* General Body Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4; /* Light grey background for the page */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* Resume Container - The main wrapper for the resume */
+.resume-container {
+    display: flex;
+    width: 90%; /* Use percentage for width */
+    max-width: 900px; /* Set a maximum width for large screens */
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* Left Panel Styling */
+.left-panel {
+    width: 35%;
+    background-color: #ede7e1;
+    padding: 30px 20px;
+    color: #333;
+    position: relative;
+    box-sizing: border-box; /* Include padding in the width calculation */
+}
+
+.profile-header {
+    background-color: #3f454f;
+    height: 120px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+.profile-header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 30px 0 0 100%;
+    border-color: #3f454f transparent transparent #3f454f;
+    z-index: 2;
+}
+
+.profile-pic-container {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.left-panel .section {
+    padding-top: 150px;
+}
+
+.left-panel .section h3 {
+    color: #3f454f;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 5px;
+}
+
+.left-panel .section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.left-panel .section ul li {
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+}
+
+.left-panel .section ul li i {
+    margin-right: 10px;
+    color: #777;
+    width: 18px;
+    text-align: center;
+}
+
+.skills ul li {
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 5px 10px;
+    border-radius: 3px;
+    display: inline-block;
+    margin: 0 5px 5px 0;
+    font-size: 0.85em;
+    color: #555;
+}
+
+/* Right Panel Styling */
+.right-panel {
+    flex-grow: 1;
+    padding: 30px;
+    color: #333;
+    box-sizing: border-box; /* Include padding in the width calculation */
+}
+
+.right-panel .header {
+    background-color: #3f454f;
+    color: #fff;
+    padding: 20px 30px;
+    margin: -30px -30px 30px -30px;
+    text-align: left;
+}
+
+.right-panel .header h1 {
+    margin: 0;
+    font-size: 2.2em;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.right-panel .header .job-title {
+    margin: 5px 0 0 0;
+    font-size: 1.1em;
+    font-weight: 300;
+    color: #ddd;
+}
+
+.right-panel .section {
+    margin-bottom: 25px;
+}
+
+.right-panel .section h3 {
+    color: #3f454f;
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 8px;
+}
+
+.right-panel .section p {
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.work-experience .job-item {
+    margin-bottom: 20px;
+}
+
+.work-experience .job-item h4 {
+    margin: 0;
+    font-size: 1.1em;
+    color: #3f454f;
+}
+
+.work-experience .job-item .dates {
+    font-size: 0.85em;
+    color: #777;
+    margin-top: 5px;
+    margin-bottom: 8px;
+    font-style: italic;
+}
+
+.work-experience .job-item ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+.work-experience .job-item ul li {
+    font-size: 0.9em;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+
+/* ========================================= */
+/* Media Queries for Responsiveness */
+/* ========================================= */
+
+/* Tablet and smaller screens (768px and below) */
+@media (max-width: 768px) {
+    .resume-container {
+        flex-direction: column; /* Stack the left and right panels */
+        width: 100%;
+        box-shadow: none; /* Remove box shadow for a cleaner look */
+    }
+
+    .left-panel, .right-panel {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .left-panel {
+        padding-top: 150px; /* Adjust padding to give space for the profile pic */
+    }
+
+    .left-panel .profile-header {
+        position: relative; /* Make the header part of the flow */
+        height: auto;
+    }
+
+    /* Adjust the diagonal cut for a more subtle look on mobile */
+    .profile-header::after {
+        content: none; /* Hide the diagonal cut on smaller screens */
+    }
+    
+    .profile-pic-container {
+        position: absolute;
+        top: 20px; /* Place the image closer to the top of the section */
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .right-panel .header {
+        margin: -20px -20px 20px -20px; /* Adjust margins for smaller padding */
+        padding: 15px 20px;
+    }
+    
+    .right-panel .header h1 {
+        font-size: 1.8em;
+    }
+
+    .right-panel .header .job-title {
+        font-size: 1em;
+    }
+}
+
+/* Mobile phones (480px and below) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .resume-container {
+        border-radius: 0; /* Remove border-radius on mobile */
+    }
+
+    .left-panel, .right-panel {
+        padding: 15px;
+    }
+
+    .profile-pic-container {
+        top: 15px;
+        border-width: 3px;
+    }
+    
+    .profile-pic {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .left-panel .section {
+        padding-top: 120px;
+    }
+}
